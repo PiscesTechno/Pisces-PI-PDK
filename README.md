@@ -86,38 +86,6 @@ No user-defined generics: no `<T>`, no `where` clauses, no monomorphization. `Li
 **Performance and control.**
 Static dispatch plus compile-time capability tables; `pi compile` / `pi build` produce `.exe` or `.dll` in one step, with no C++ intermediates left in the project directory.
 
----
-
-## 一个最小程序 · A Minimal Program
-
-```pi
-module intro
-
-shape Message {
-  readable String text
-}
-
-pact Printable {
-  func print(s: &Subject) -> unit !{io}
-}
-
-give Message : Printable {
-  func print(s: &Message) -> unit !{io} {
-    println(s.text)
-  }
-}
-
-func main() !{io} {
-  let m = Message { text: "Hello, EOP" }
-  print(m ~ Printable)     %* 显式授约 + 动态派发 *%
-}
-```
-
-一个程序已经包含 EOP 的全部五个概念：形、约、行、凭据（显式授约）、装配。
-
-This single program already contains all five EOP concepts: shape, pact, action, grant (explicit entitlement), and assembly.
-
----
 
 ## 状态 · Status
 
